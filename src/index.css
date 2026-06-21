@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --pixel-border: 4px;
+    --wood-dark: #6D4C41;     /* User requested Wood Accent */
+    --wood-light: #8D6E63;
+    --stone-dark: #111827;    /* User requested Dark Background */
+    --stone-light: #1F2937;   /* User requested Panel Background */
+    --primary-pixel: #4CAF50; /* User requested Primary Green */
+    --primary-pixel-dark: #2E7D32; /* User requested Forest Green */
+  }
+
+  body {
+    @apply bg-dark-bg text-on-surface font-body overflow-x-hidden;
+    background-image: 
+      linear-gradient(45deg, #0d121c 25%, transparent 25%), 
+      linear-gradient(-45deg, #0d121c 25%, transparent 25%), 
+      linear-gradient(45deg, transparent 75%, #0d121c 75%), 
+      linear-gradient(-45deg, transparent 75%, #0d121c 75%);
+    background-size: 40px 40px;
+    image-rendering: pixelated;
+  }
+}
+
+@layer components {
+  .voxel-panel-wood {
+    background-color: var(--wood-light);
+    border: var(--pixel-border) solid #000;
+    box-shadow: 
+      inset calc(var(--pixel-border) * -1) calc(var(--pixel-border) * -1) 0 0 var(--wood-dark),
+      inset var(--pixel-border) var(--pixel-border) 0 0 rgba(255,255,255,0.1);
+    image-rendering: pixelated;
+  }
+
+  .voxel-panel-stone {
+    background-color: var(--stone-light);
+    border: var(--pixel-border) solid #000;
+    box-shadow: 
+      inset calc(var(--pixel-border) * -1) calc(var(--pixel-border) * -1) 0 0 var(--stone-dark),
+      inset var(--pixel-border) var(--pixel-border) 0 0 rgba(255,255,255,0.1);
+    image-rendering: pixelated;
+  }
+
+  .voxel-button {
+    position: relative;
+    background-color: var(--stone-light);
+    border: 4px solid #000;
+    box-shadow: inset -4px -4px 0 0 var(--stone-dark), inset 4px 4px 0 0 #4B5563;
+    transition: all 0.05s;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    image-rendering: pixelated;
+  }
+
+  .voxel-button:active {
+    box-shadow: inset 4px 4px 0 0 var(--stone-dark);
+    transform: translateY(2px);
+  }
+
+  .voxel-button-primary {
+    background-color: var(--primary-pixel);
+    box-shadow: inset -4px -4px 0 0 var(--primary-pixel-dark), inset 4px 4px 0 0 #81C784;
+  }
+
+  .voxel-button-primary:active {
+    box-shadow: inset 4px 4px 0 0 var(--primary-pixel-dark);
+  }
+
+  .pixel-sidebar {
+    background-color: var(--wood-dark);
+    border-right: 8px solid #4E342E;
+    box-shadow: 8px 0 0 0 #000;
+  }
+
+  .pixel-card {
+    background: rgba(0,0,0,0.4);
+    border: 4px solid #000;
+    box-shadow: inset -4px -4px 0 0 rgba(255,255,255,0.05);
+  }
+
+  .pixel-progress-bg {
+    background: #111827;
+    border: 3px solid #000;
+    height: 24px;
+  }
+
+  .pixel-progress-fill {
+    background: linear-gradient(to right, #2E7D32, #4CAF50);
+    image-rendering: pixelated;
+    border-right: 3px solid #000;
+  }
+}
+
+@layer utilities {
+  .rivet-square {
+    @apply w-2 h-2 absolute border-2 border-black bg-gray-800;
+  }
+
+  .stepped-gradient {
+    background: repeating-linear-gradient(
+        180deg,
+        rgba(0,0,0,0) 0%,
+        rgba(0,0,0,0) 49%,
+        rgba(0,0,0,0.2) 50%,
+        rgba(0,0,0,0.2) 100%
+    );
+    background-size: 100% 8px;
+  }
+}
