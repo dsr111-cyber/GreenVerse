@@ -1,5 +1,7 @@
 # GreenVerse 🌍
 
+🚀 **Live Deployment:** [https://incomparable-travesseiro-e322f7.netlify.app](https://incomparable-travesseiro-e322f7.netlify.app)
+
 > A premium voxel-style sustainability platform built to help users Understand, Track, and Reduce their carbon footprint through gamified personalized insights.
 
 ![GreenVerse Architecture](./architecture.png) *Placeholder for Architecture Diagram*
